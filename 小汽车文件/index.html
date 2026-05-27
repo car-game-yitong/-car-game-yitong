@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>小汽车益智乐园</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="start-screen" class="screen active">
+            <div class="logo">🚗</div>
+            <h1>小汽车益智乐园</h1>
+            <p>选择难度开始游戏</p>
+            <div class="difficulty-selector">
+                <button class="diff-btn easy" data-diff="easy">
+                    <span class="star">⭐</span>
+                    <span>简单</span>
+                    <span class="age">3-4岁</span>
+                    <span class="diff-desc">3×3网格 · 60秒 · 无障碍物</span>
+                </button>
+                <button class="diff-btn medium" data-diff="medium">
+                    <span class="star">⭐⭐</span>
+                    <span>中等</span>
+                    <span class="age">5-6岁</span>
+                    <span class="diff-desc">4×4网格 · 45秒 · 1个障碍物</span>
+                </button>
+                <button class="diff-btn hard" data-diff="hard">
+                    <span class="star">⭐⭐⭐</span>
+                    <span>困难</span>
+                    <span class="age">7-8岁</span>
+                    <span class="diff-desc">5×5网格 · 35秒 · 2个障碍物</span>
+                </button>
+                <button class="diff-btn expert" data-diff="expert">
+                    <span class="star">⭐⭐⭐⭐</span>
+                    <span>专家</span>
+                    <span class="age">9-12岁</span>
+                    <span class="diff-desc">6×6网格 · 30秒 · 3个障碍物</span>
+                </button>
+                <button class="diff-btn master" data-diff="master">
+                    <span class="star">⭐⭐⭐⭐⭐</span>
+                    <span>大师</span>
+                    <span class="age">13-18岁</span>
+                    <span class="diff-desc">7×7网格 · 25秒 · 4个障碍物</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button class="back-btn">← 返回</button>
+                <div class="level-info">
+                    <span>关卡: <span id="level-num">1</span></span>
+                    <span class="score">得分: <span id="score">0</span></span>
+                    <span class="timer">⏱️ <span id="timer">60</span></span>
+                </div>
+                <div class="lives">
+                    <span id="lives">❤️❤️❤️</span>
+                    <span id="combo" class="combo"></span>
+                </div>
+            </div>
+            
+            <div class="game-area">
+                <div id="road-game" class="game-type">
+                    <div class="game-title">🛤️ 帮小汽车找到家</div>
+                    <div class="game-instruction">点击方块铺设道路，避开障碍物🚧</div>
+                    <div id="road-grid" class="grid"></div>
+                    <div class="game-controls">
+                        <button class="action-btn" id="check-road-btn">✅ 确认路线</button>
+                    </div>
+                </div>
+
+                <div id="color-game" class="game-type hidden">
+                    <div class="game-title">🎨 颜色匹配</div>
+                    <div class="game-instruction">选择与目标相同的颜色</div>
+                    <div class="color-task">
+                        <div class="target-car">
+                            <span>🚗 目标:</span>
+                            <span id="target-color" class="color-box"></span>
+                        </div>
+                        <div id="color-options" class="color-palette"></div>
+                    </div>
+                </div>
+
+                <div id="shape-game" class="game-type hidden">
+                    <div class="game-title">🔷 形状配对</div>
+                    <div class="game-instruction">选择与目标相同的形状</div>
+                    <div class="shape-task">
+                        <div class="car-with-shape">
+                            <span>🚗 形状:</span>
+                            <span id="target-shape" class="shape-box"></span>
+                        </div>
+                        <div id="shape-options" class="shape-palette"></div>
+                    </div>
+                </div>
+
+                <div id="math-game" class="game-type hidden">
+                    <div class="game-title">🧮 数学计算</div>
+                    <div class="game-instruction">选择正确的答案</div>
+                    <div class="math-task">
+                        <div id="math-question" class="question"></div>
+                        <div id="math-options" class="answer-options"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-icon" id="modal-icon">🎉</div>
+                    <div class="modal-message" id="modal-message"></div>
+                    <button class="modal-btn" id="modal-btn">继续</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <div class="end-icon">🏆</div>
+            <h2>游戏结束！</h2>
+            <div class="final-score">
+                <p>最终得分: <span id="final-score">0</span></p>
+                <p id="max-combo"></p>
+                <p id="performance-message"></p>
+            </div>
+            <button class="restart-btn" id="restart-btn">🔄 再玩一次</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
